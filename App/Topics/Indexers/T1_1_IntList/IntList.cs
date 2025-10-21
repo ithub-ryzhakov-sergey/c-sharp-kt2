@@ -13,10 +13,57 @@ namespace App.Topics.Indexers.T1_1_IntList;
 
 public class IntList
 {
-    // Студенту:
-    // 1) Добавьте приватное хранилище (например, List<int> или массив с расширением).
-    // 2) Реализуйте свойство Count.
-    // 3) Реализуйте индексатор this[int index] с семантикой, описанной выше.
-    // 4) Добавьте конструктор(ы) при необходимости.
-    // Примечание: сейчас код преднамеренно пустой — требуется самостоятельная реализация.
+    private int[] _items;
+    private int _count;
+
+    public IntList()
+    {
+        _items = new int[4]; 
+        _count = 0;
+    }
+
+    // Свойство Count — текущее количество элементов
+    public int Count => _count;
+
+    // Индексатор this[int index]
+    public int this[int index]
+    {
+        get
+        {
+            if (index < 0 || index >= _count)
+                throw new ArgumentOutOfRangeException(nameof(index), "Index was out of range.");
+
+            return _items[index];
+        }
+        set
+        {
+            if (index < 0 || index > _count)
+                throw new ArgumentOutOfRangeException(nameof(index), "Index was out of range.");
+
+            if (index == _count)
+            {
+              
+                EnsureCapacity();
+                _items[_count] = value;
+                _count++;
+            }
+            else
+            {
+               
+                _items[index] = value;
+            }
+        }
+    }
+
+    // Вспомогательный метод для увеличения емкости массива 
+    private void EnsureCapacity()
+    {
+        if (_count >= _items.Length)
+        {
+            int newCapacity = _items.Length * 2;
+            int[] newArray = new int[newCapacity];
+            Array.Copy(_items, newArray, _count);
+            _items = newArray;
+        }
+    }
 }
