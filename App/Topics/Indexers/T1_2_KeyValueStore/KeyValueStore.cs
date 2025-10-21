@@ -11,9 +11,40 @@ namespace App.Topics.Indexers.T1_2_KeyValueStore;
 
 public class KeyValueStore
 {
-    // Студенту:
-    // 1) Добавьте внутренние структуры данных (например, два словаря: по int и по string).
-    // 2) Реализуйте перегруженные индексаторы this[int id] и this[string key].
-    // 3) Соблюдайте требования к исключениям (KeyNotFoundException, ArgumentNullException).
-    // 4) Добавьте дополнительные члены по необходимости.
+    private readonly Dictionary<int, string> _byId = new();
+    private readonly Dictionary<string, string> _byKey = new();
+
+    // Индексатор по int id
+    public string this[int id]
+    {
+        get
+        {
+            if (_byId.TryGetValue(id, out string? value))
+                return value;
+            throw new KeyNotFoundException($"Key with id '{id}' not found.");
+        }
+        set
+        {
+            _byId[id] = value ?? throw new ArgumentNullException(nameof(value));
+        }
+    }
+
+    // Индексатор по string key
+    public string this[string key]
+    {
+        get
+        {
+            if (key == null)
+                throw new ArgumentNullException(nameof(key));
+            if (_byKey.TryGetValue(key, out string? value))
+                return value;
+            throw new KeyNotFoundException($"Key '{key}' not found.");
+        }
+        set
+        {
+            if (key == null)
+                throw new ArgumentNullException(nameof(key));
+            _byKey[key] = value ?? throw new ArgumentNullException(nameof(value));
+        }
+    }
 }
